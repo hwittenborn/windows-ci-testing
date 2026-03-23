@@ -1,0 +1,15 @@
+name: Windows CI
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Print start time
+        run: |
+          echo "Runner started at: $(Get-Date -Format o)"
+          echo "OS: $env:OS"
+          echo "Runner: $env:RUNNER_OS"
+          systeminfo | Select-String "OS Name","OS Version","System Boot Time"
